@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Кавер-группа Дофамин | Краснодар</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0b0b;
+            color: #f0f0f0;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== ПЕРЕЛИВАЮЩИЙСЯ ТЕКСТ ===== */
+        .gradient-text {
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #9b59b6, #ff6b6b);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientMove 4s ease-in-out infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== ШАПКА С ФОТО-ФОНОМ ===== */
+        .hero {
+            padding: 80px 0 50px;
+            text-align: center;
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0b0b0b;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 107, 107, 0.15);
+            color: #ff6b6b;
+            border-radius: 60px;
+            padding: 6px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 107, 107, 0.2);
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 span {
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #9b59b6, #ff6b6b);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientMove 4s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #ccc;
+            max-width: 720px;
+            margin: 0 auto 32px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #9b59b6);
+            background-size: 300% 100%;
+            animation: gradientMove 4s ease-in-out infinite;
+            color: #0b0b0b;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 20px rgba(255, 107, 107, 0.25);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 28px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+border: 2px solid #ff6b6b;
+            padding: 10px 26px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            background: #ff6b6b;
+            color: #0b0b0b;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        /* ===== СЕКЦИИ ===== */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .section-title span {
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #9b59b6, #ff6b6b);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientMove 4s ease-in-out infinite;
+        }
+
+        .section-sub {
+            color: #aaa;
+            font-size: 17px;
+            max-width: 700px;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .text-block p {
+            margin-bottom: 18px;
+            color: #d0d0d0;
+            font-size: 16px;
+        }
+
+        /* ===== СОСТАВ ===== */
+        .lineup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .lineup-item {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 16px 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.2s;
+        }
+
+        .lineup-item:hover {
+            background: rgba(255, 107, 107, 0.06);
+            border-color: rgba(255, 107, 107, 0.2);
+        }
+
+        .lineup-item img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 2px solid rgba(255, 107, 107, 0.2);
+        }
+
+        .lineup-item h4 {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .lineup-item p {
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        /* ===== ГАЛЕРЕЯ ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 16px;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.02);
+            border-color: #ff6b6b;
+        }
+
+        /* ===== ВИДЕО ===== */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            margin: 20px 0 10px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+        }
+
+        .video-wrapper video,
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* ===== КОНТАКТЫ ===== */
+        .contact-grid {
+            display: grid;
+grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .contact-grid a {
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #9b59b6, #ff6b6b);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientMove 4s ease-in-out infinite;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-info p {
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+            font-size: 16px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .privacy {
+            font-size: 13px;
+            color: #888;
+            margin-top: 8px;
+        }
+
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px 0;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 30px;
+            }
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .gallery-grid img {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 24px;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .lineup-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== ГЕРОЙ ===== -->
+<section class="hero">
+    <img src="images/hero-bg.jpg" alt="Дофамин" class="hero-bg" onerror="this.style.display='none'">
+    <div class="hero-content">
+        <span class="hero-tag">⚡ Бешеная энергия + стиль</span>
+        <h2>Дофамин — <span>твой гормон радости</span> на сцене</h2>
+        <p>Профессионалы, финалисты «Битвы Хоров-2», резиденты клубов в Китае и Катаре. Мы дарим взрыв счастья 🔥</p>
+        <div class="hero-buttons">
+            <button class="btn-primary">🎸 Узнать стоимость</button>
+            <a href="#video" class="btn-outline">▶ Смотреть промо</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== СОСТАВ ===== -->
+<section class="section container">
+    <h2 class="section-title">☄️ Наш <span>состав</span></h2>
+    <p class="section-sub">Профессионалы своего дела. Фото загрузите в папку images/</p>
+    <div class="lineup-grid">
+        <div class="lineup-item">
+            <img src="images/vocal.jpg" alt="Вокал" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%23222%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2220%22 y=%2248%22 fill=%22%23666%22 font-size=%2232%22%3E🎤%3C/text%3E%3C/svg%3E'">
+<h4>Женский вокал</h4>
+        </div>
+        <div class="lineup-item">
+            <img src="images/drummer.jpg" alt="Барабаны" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%23222%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2220%22 y=%2248%22 fill=%22%23666%22 font-size=%2232%22%3E🥁%3C/text%3E%3C/svg%3E'">
+            <h4>Барабаны</h4>
+        </div>
+        <div class="lineup-item">
+            <img src="images/guitar.jpg" alt="Гитара" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%23222%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2220%22 y=%2248%22 fill=%22%23666%22 font-size=%2232%22%3E🎸%3C/text%3E%3C/svg%3E'">
+            <h4>Гитара</h4>
+        </div>
+        <div class="lineup-item">
+            <img src="images/bass.jpg" alt="Бас" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%23222%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2220%22 y=%2248%22 fill=%22%23666%22 font-size=%2232%22%3E🎸%3C/text%3E%3C/svg%3E'">
+            <h4>Бас-гитара</h4>
+        </div>
+        <div class="lineup-item">
+            <img src="images/sound.jpg" alt="Звукорежиссёр" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%23222%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2220%22 y=%2248%22 fill=%22%23666%22 font-size=%2232%22%3E🎛️%3C/text%3E%3C/svg%3E'">
+            <h4>Звукорежиссёр</h4>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ГАЛЕРЕЯ ===== -->
+<section class="section container">
+    <h2 class="section-title">📸 Фото <span>с концертов</span></h2>
+    <p class="section-sub">Загрузите свои фото в папку images/ (concert1.jpg, concert2.jpg, concert3.jpg)</p>
+    <div class="gallery-grid">
+        <img src="images/concert1.jpg" alt="Концерт 1" onerror="this.style.display='none'">
+        <img src="images/concert2.jpg" alt="Концерт 2" onerror="this.style.display='none'">
+        <img src="images/concert3.jpg" alt="Концерт 3" onerror="this.style.display='none'">
+        <img src="images/concert4.jpg" alt="Концерт 4" onerror="this.style.display='none'">
+    </div>
+</section>
+
+<!-- ===== ВИДЕО ===== -->
+<section class="section container" id="video">
+    <h2 class="section-title">🎬 Наши <span>видео</span></h2>
+    <p class="section-sub">Положите своё видео в папку videos/promo.mp4 или используйте YouTube</p>
+    
+    <div class="video-grid">
+        <div>
+            <div class="video-wrapper">
+                <video controls playsinline preload="metadata">
+                    <source src="videos/promo.mp4" type="video/mp4">
+                    <p>Видео не найдено. <a href="https://youtu.be/h-3LadjOz7Y" target="_blank">Смотреть на YouTube</a></p>
+                </video>
+            </div>
+            <p style="color:#888; font-size:14px; text-align:center;">Наше промо (свой файл)</p>
+        </div>
+        
+        <div>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/h-3LadjOz7Y?si=cJGCd46pxTMEzPUX" title="Дофамин промо YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <p style="color:#888; font-size:14px; text-align:center;">YouTube версия</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== КОНТАКТЫ ===== -->
+<section class="section container">
+    <h2 class="section-title">Свяжись <span>с нами</span></h2>
+    <div class="contact-grid">
+        <div class="contact-info">
+            <p><strong>📍 Краснодар</strong> (работаем по ЮФО)</p><p><strong>📞 Хадижа:</strong> <a href="tel:+79186549801">+7 (918) 654-98-01</a></p>
+            <p><strong>🌐</strong> <a href="https://vk.com/dofamin_official" target="_blank">VK</a> · <a href="https://www.instagram.com/dofamin__official_" target="_blank">Instagram</a></p>
+        </div>
+        <div>
+            <form>
+                <div class="form-row">
+                    <div class="form-group"><input type="text" placeholder="Ваше имя" required></div>
+                    <div class="form-group"><input type="tel" placeholder="+7 (___) ___-__-__" required></div>
+                </div>
+                <div class="form-group"><input type="text" placeholder="Город или дата"></div>
+                <button type="submit" class="btn-primary" style="width:100%;">🚀 Отправить заявку</button>
+                <p class="privacy">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer class="footer container">
+    <p>© 2026 Кавер-группа «Дофамин» · Краснодар</p>
+</footer>
+
+<script>
+    document.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('✅ Спасибо! Мы свяжемся с вами в ближайшее время.');
+            form.reset();
+        });
+    });
+</script>
+
+</body>
+</html>
